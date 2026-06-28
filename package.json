@@ -20,7 +20,7 @@
     "react-native-background-geolocation": "^4.17.0",
     "react-native-maps": "^1.20.1",
     "react-native-safe-area-context": "^5.0.0",
-    "react-native-screens": "^4.4.0"
+    "react-native-screens": "~4.24.0"
   },
   "devDependencies": {
     "@react-native/typescript-config": "^0.76.6",

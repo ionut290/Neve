@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Neve Mobile — Field Service Platform</title>
+    <meta
+      name="description"
+      content="Neve Mobile is a native iOS and Android field-service application for dispatching operators and technicians with live mapping and GPS tracking."
+    />
+    <style>
+      :root {
+        --bg: #0b1220;
+        --panel: #111c30;
+        --frost: #e8f1ff;
+        --accent: #4f9dff;
+        --accent-soft: #8fc1ff;
+        --muted: #93a4bf;
+        --line: rgba(143, 193, 255, 0.16);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        min-height: 100vh;
+        font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica,
+          Arial, sans-serif;
+        color: var(--frost);
+        background:
+          radial-gradient(1100px 600px at 78% -8%, rgba(79, 157, 255, 0.22), transparent 60%),
+          radial-gradient(900px 520px at 6% 108%, rgba(143, 193, 255, 0.12), transparent 55%),
+          var(--bg);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 7vh 24px 64px;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 7px 15px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--accent-soft);
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 14px 2px rgba(79, 157, 255, 0.8);
+      }
+      h1 {
+        font-size: clamp(2.4rem, 6vw, 3.9rem);
+        line-height: 1.05;
+        margin: 26px 0 0;
+        text-align: center;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      h1 span {
+        background: linear-gradient(120deg, var(--accent-soft), var(--accent));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .lead {
+        max-width: 640px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 1.12rem;
+        line-height: 1.6;
+        margin: 20px 0 0;
+      }
+      .grid {
+        width: 100%;
+        max-width: 980px;
+        margin: 52px 0 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 18px;
+      }
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: linear-gradient(180deg, var(--panel), rgba(17, 28, 48, 0.55));
+        padding: 24px;
+      }
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 1.06rem;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.55;
+      }
+      .icon {
+        font-size: 1.5rem;
+        display: block;
+        margin-bottom: 12px;
+      }
+      .note {
+        max-width: 700px;
+        margin: 48px auto 0;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.92rem;
+        line-height: 1.6;
+        border-top: 1px solid var(--line);
+        padding-top: 28px;
+      }
+      .platforms {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin: 28px 0 0;
+      }
+      .pill {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 9px 16px;
+        color: var(--frost);
+        font-size: 0.9rem;
+        background: rgba(255, 255, 255, 0.02);
+      }
+      footer {
+        margin-top: 56px;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+    </style>
+  </head>
+  <body>
+    <span class="badge"><span class="dot"></span> Native Mobile App</span>
+    <h1>Neve <span>Mobile</span></h1>
+    <p class="lead">
+      A field-service platform for coordinating operators and technicians in
+      real time — built natively for iOS and Android with live mapping and
+      background GPS tracking.
+    </p>
+
+    <div class="platforms">
+      <span class="pill">iOS</span>
+      <span class="pill">Android</span>
+      <span class="pill">React Native 0.76</span>
+    </div>
+
+    <section class="grid">
+      <div class="card">
+        <span class="icon">🗺️</span>
+        <h3>Live Service Map</h3>
+        <p>
+          Technicians and active jobs are plotted on an interactive map with
+          route overlays for fast on-the-ground coordination.
+        </p>
+      </div>
+      <div class="card">
+        <span class="icon">📍</span>
+        <h3>Background GPS</h3>
+        <p>
+          Continuous location tracking keeps dispatch aware of every field
+          team, even while the app runs in the background.
+        </p>
+      </div>
+      <div class="card">
+        <span class="icon">🧑‍🔧</span>
+        <h3>Role Dashboards</h3>
+        <p>
+          Dedicated operator and technician dashboards surface the right tasks
+          and status for each role.
+        </p>
+      </div>
+      <div class="card">
+        <span class="icon">🔥</span>
+        <h3>Firebase Backend</h3>
+        <p>
+          Authentication, Firestore data, and storage are powered by Firebase
+          for secure, real-time sync.
+        </p>
+      </div>
+    </section>
+
+    <p class="note">
+      Neve Mobile is distributed through the App Store and Google Play. This
+      page is the project's web presence — the application itself runs natively
+      on mobile devices and has no in-browser version.
+    </p>
+
+    <footer>© Neve Mobile</footer>
+  </body>
+</html>
