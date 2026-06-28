@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neve Mobile — Gestione servizi neve</title>
+  <meta name="description" content="App mobile React Native per la gestione dei servizi neve multi-azienda: tracciamento GPS, mappe live e ruoli operativi." />
+  <style>
+    :root {
+      --bg: #0b1622;
+      --bg-soft: #122236;
+      --ice: #7fd1ff;
+      --ice-deep: #2f8fd6;
+      --snow: #f4f9ff;
+      --muted: #9db4cc;
+      --line: rgba(127, 209, 255, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--snow);
+      background:
+        radial-gradient(1100px 600px at 80% -10%, rgba(127, 209, 255, 0.18), transparent 60%),
+        radial-gradient(900px 500px at -10% 20%, rgba(47, 143, 214, 0.16), transparent 55%),
+        var(--bg);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 0;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: 0.2px; }
+
+    .flake {
+      width: 34px; height: 34px;
+      display: grid; place-items: center;
+      border-radius: 10px;
+      background: linear-gradient(140deg, var(--ice), var(--ice-deep));
+      color: #06121f; font-size: 18px;
+      box-shadow: 0 8px 24px rgba(47, 143, 214, 0.35);
+    }
+
+    .tag {
+      font-size: 12px; color: var(--muted);
+      border: 1px solid var(--line); border-radius: 999px;
+      padding: 6px 12px;
+    }
+
+    .hero { padding: 56px 0 40px; }
+
+    .hero h1 {
+      font-size: clamp(34px, 6vw, 58px);
+      line-height: 1.04;
+      letter-spacing: -1px;
+      max-width: 18ch;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(120deg, var(--ice), #cfeeff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      margin-top: 20px;
+      font-size: clamp(16px, 2.2vw, 20px);
+      color: var(--muted);
+      max-width: 60ch;
+    }
+
+    .roles {
+      margin-top: 28px;
+      display: flex; flex-wrap: wrap; gap: 10px;
+    }
+
+    .pill {
+      font-size: 13px; color: var(--snow);
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 14px;
+    }
+
+    .grid {
+      margin: 40px 0 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, var(--bg-soft), rgba(18, 34, 54, 0.6));
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .card h3 { font-size: 17px; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .card .ico { font-size: 22px; margin-bottom: 12px; display: block; }
+
+    .note {
+      margin: 8px 0 48px;
+      padding: 16px 18px;
+      border-left: 3px solid var(--ice-deep);
+      background: rgba(47, 143, 214, 0.08);
+      border-radius: 0 12px 12px 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0 48px;
+      color: var(--muted);
+      font-size: 13px;
+      display: flex; flex-wrap: wrap; gap: 8px;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span class="flake">❄</span>
+        Neve Mobile
+      </div>
+      <span class="tag">React Native · iOS &amp; Android</span>
+    </header>
+
+    <section class="hero">
+      <h1>Gestione dei <span>servizi neve</span> multi-azienda.</h1>
+      <p>
+        Neve Mobile coordina tecnici e operatori sul campo con tracciamento GPS in
+        background, mappe in tempo reale e flussi di lavoro per ogni ruolo. L'applicazione
+        è nativa per iOS e Android; questa pagina è il punto informativo del progetto.
+      </p>
+      <div class="roles">
+        <span class="pill">super_admin</span>
+        <span class="pill">azienda_admin</span>
+        <span class="pill">tecnico</span>
+        <span class="pill">operatore</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <span class="ico">📍</span>
+        <h3>Tracciamento GPS</h3>
+        <p>Posizione in background con foreground service Android e permesso iOS "Always", salvata in tempo reale.</p>
+      </div>
+      <div class="card">
+        <span class="ico">🗺️</span>
+        <h3>Mappa servizio</h3>
+        <p>Visualizzazione live di percorsi, mezzi e posizioni del personale durante ogni servizio neve.</p>
+      </div>
+      <div class="card">
+        <span class="ico">🔐</span>
+        <h3>Ruoli e accessi</h3>
+        <p>Autenticazione Firebase con quattro ruoli e dati segmentati per azienda tramite <code>aziendaId</code>.</p>
+      </div>
+      <div class="card">
+        <span class="ico">☁️</span>
+        <h3>Backend Firebase</h3>
+        <p>Auth, Firestore e Storage gestiti tramite <code>@react-native-firebase</code> con regole dedicate.</p>
+      </div>
+    </section>
+
+    <p class="note">
+      Questa è un'app mobile nativa (React Native CLI). Non esiste un bundle web eseguibile:
+      i moduli nativi come Firebase, le mappe e la geolocalizzazione in background funzionano
+      solo su dispositivo. Il deploy pubblica questa pagina informativa.
+    </p>
+
+    <footer>
+      <span>© Neve Mobile</span>
+      <span>Build: servizio neve · multi-azienda</span>
+    </footer>
+  </div>
+</body>
+</html>
