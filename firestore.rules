@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function userDoc() { return get(/databases/$(database)/documents/utenti/$(request.auth.uid)); }
+    function role() { return userDoc().data.ruolo; }
+    function aziendaId() { return userDoc().data.aziendaId; }
+    function isCompanyData() { return resource.data.aziendaId == aziendaId(); }
+    function writesOwnCompany() { return request.resource.data.aziendaId == aziendaId(); }
+    function isSuperAdmin() { return signedIn() && role() == 'super_admin'; }
+    function isAziendaAdmin() { return signedIn() && role() == 'azienda_admin'; }
+    function isTecnico() { return signedIn() && role() == 'tecnico'; }
+    function isOperatore() { return signedIn() && role() == 'operatore'; }
+    function tecnicoOwns() { return resource.data.tecnicoId == request.auth.uid; }
+    function tecnicoWritesOwn() { return request.resource.data.tecnicoId == request.auth.uid; }
+    function operatoreOwns() { return resource.data.operatoreId == request.auth.uid; }
+    function operatoreWritesOwn() { return request.resource.data.operatoreId == request.auth.uid; }
+
+    match /aziende/{aziendaIdDoc} {
+      allow read, write: if isSuperAdmin() || (isAziendaAdmin() && aziendaIdDoc == aziendaId());
+    }
+
+    match /utenti/{uid} {
+      allow read: if signedIn() && (isSuperAdmin() || isCompanyData() || uid == request.auth.uid);
+      allow write: if signedIn() && (isSuperAdmin() || (isAziendaAdmin() && writesOwnCompany()));
+    }
+
+    match /{collection}/{docId} {
+      allow read: if signedIn()
+        && collection in ['tecnici', 'operatori', 'progettiNeve', 'percorsi', 'serviziNeve', 'posizioniLive', 'segnalazioni', 'mezzi']
+        && (isSuperAdmin()
+          || ((isAziendaAdmin() || role() == 'azienda_admin') && isCompanyData())
+          || (isTecnico() && isCompanyData() && tecnicoOwns())
+          || (isOperatore() && isCompanyData() && operatoreOwns()));
+
+      allow create: if signedIn()
+        && collection in ['tecnici', 'operatori', 'progettiNeve', 'percorsi', 'serviziNeve', 'posizioniLive', 'segnalazioni', 'mezzi']
+        && writesOwnCompany()
+        && (isSuperAdmin()
+          || isAziendaAdmin()
+          || (isTecnico() && tecnicoWritesOwn())
+          || (isOperatore() && operatoreWritesOwn()));
+
+      allow update, delete: if signedIn()
+        && collection in ['tecnici', 'operatori', 'progettiNeve', 'percorsi', 'serviziNeve', 'posizioniLive', 'segnalazioni', 'mezzi']
+        && isCompanyData()
+        && writesOwnCompany()
+        && (isSuperAdmin()
+          || isAziendaAdmin()
+          || (isTecnico() && tecnicoOwns() && tecnicoWritesOwn())
+          || (isOperatore() && operatoreOwns() && operatoreWritesOwn()));
+    }
+  }
+}

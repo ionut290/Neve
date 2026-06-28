@@ -1,0 +1,12 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() { return request.auth != null; }
+    function userDoc() { return firestore.get(/databases/(default)/documents/utenti/$(request.auth.uid)); }
+    function aziendaId() { return userDoc().data.aziendaId; }
+
+    match /aziende/{aziendaIdPath}/{allPaths=**} {
+      allow read, write: if signedIn() && aziendaIdPath == aziendaId();
+    }
+  }
+}
