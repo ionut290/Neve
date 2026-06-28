@@ -1,0 +1,7 @@
+[build]
+  # Neve Mobile is a bare React Native (native-only) app — it has no web
+  # bundle. The previous UI build command `expo export -p web` failed because
+  # Expo is not part of this project and `expo` is not on PATH. This config
+  # overrides the UI settings and publishes a static landing page instead.
+  command = "node scripts/build-web.mjs"
+  publish = "dist"
