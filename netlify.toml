@@ -1,0 +1,10 @@
+# Build configuration for Neve Mobile.
+#
+# This is a bare React Native CLI app (iOS/Android) with no web/Expo target,
+# so the previous `expo export -p web` command cannot run (the `expo` binary
+# is not installed and the native modules have no web build). This file
+# overrides the UI build settings and publishes a static landing page instead.
+
+[build]
+  command = "rm -rf dist && mkdir -p dist && cp -R web/. dist/"
+  publish = "dist"
